@@ -7,8 +7,13 @@ require('dotenv').config();
 const app = express();
 const authRoutes = require('./routes/authRoutes');
 // Middleware
+const allowedOrigins = [
+    'https://edu-track-self-phi.vercel.app',
+    'http://localhost:5173'
+];
+
 app.use(cors({
-    origin: 'https://edu-track-self-phi.vercel.app'
+    origin: allowedOrigins
 }));
 app.use(express.json());
 app.use('/api/auth', authRoutes);
