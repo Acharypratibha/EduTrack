@@ -16,6 +16,14 @@ app.get('/', (req, res) => {
     res.send('EduTrack Backend is running!');
 });
 
+// Health check API
+app.get('/api/health', (req, res) => {
+    res.status(200).json({
+        status: 'OK',
+        message: 'EduTrack server is running'
+    });
+});
+
 app.get('/test-db', async (req, res) => {
     try {
         const [result] = await db.query('SELECT 1 AS connected');

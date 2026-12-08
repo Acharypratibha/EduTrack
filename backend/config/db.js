@@ -9,6 +9,7 @@ const db = mysql.createPool({
     database: process.env.DB_NAME,
     port: process.env.DB_PORT,
     waitForConnections: true,
+    allowPublicKeyRetrieval: true,
     connectionLimit: 10,
     queueLimit: 0
 });
