@@ -71,4 +71,28 @@ const login = async (req, res) => {
     }
 };
 
-module.exports = { login };
+const getMe = async (req, res) => {
+    try {
+        const [users] = await db.query(
+            `SELECT user_id, name, email, role
+             FROM users WHERE user_id = ?`,
+            [req.user.user_id]
+        );
+
+        if (users.length === 0) {
+            return res.status(404).json({
+                message: 'User not found.'
+            });
+        }
+
+        res.json({ user: users[0] });
+
+    } catch (error) {
+        console.error('Get profile error:', error.message);
+        res.status(500).json({
+            message: 'Unable to fetch profile.'
+        });
+    }
+};
+
+module.exports = { login, getMe };

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import './AdminDashboard.css'
 function AdminDashboard() {
@@ -73,6 +74,41 @@ function AdminDashboard() {
 
 const navigate = useNavigate()
 
+const [stats, setStats] = useState(null)
+const [statsError, setStatsError] = useState('')
+
+useEffect(() => {
+  const token = sessionStorage.getItem('token')
+
+  const API_URL = window.location.hostname === 'localhost'
+    ? 'http://localhost:5000'
+    : 'https://edutrack-1e80.onrender.com'
+
+  async function fetchStats() {
+    try {
+      const response = await fetch(
+        `${API_URL}/api/users/dashboard-stats`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        }
+      )
+
+      if (!response.ok) {
+        throw new Error('Failed to load statistics')
+      }
+
+      const data = await response.json()
+      setStats(data)
+    } catch (error) {
+      setStatsError(error.message)
+    }
+  }
+
+  fetchStats()
+}, [])
+
 function handleLogout() {
   sessionStorage.removeItem('token')
   sessionStorage.removeItem('user')
@@ -90,8 +126,8 @@ function handleLogout() {
 
         <nav className="sidebar-nav">
           <a href="#overview" className="active">▦ Dashboard</a>
-          <a href="#students">♙ Manage Students</a>
-          <a href="#teachers">♙ Manage Teachers</a>
+          <a href="/admin/users?role=Student">♙ Manage Students</a>
+          <a href="/admin/users?role=Teacher">♙ Manage Teachers</a>
           <a href="#courses">▤ Courses</a>
           <a href="#attendance">◷ Attendance</a>
           <a href="#marks">▧ Marks & Grades</a>
@@ -193,25 +229,25 @@ function handleLogout() {
 
           <article className="stat-card">
             <span>Total Students</span>
-            <h2>1,250</h2>
+            <h2>{statsError ? '—' : stats?.totalStudents ?? '...'}</h2>
             <small>Registered students</small>
           </article>
 
           <article className="stat-card">
             <span>Total Teachers</span>
-            <h2>86</h2>
-            <small>Active teachers</small>
+            <h2>{statsError ? '—' : stats?.totalTeachers ?? '...'}</h2>
+            <small>Registered teachers</small>
           </article>
 
           <article className="stat-card">
             <span>Total Courses</span>
-            <h2>42</h2>
+            <h2>{statsError ? '—' : stats?.totalCourses ?? '...'}</h2>
             <small>Available courses</small>
           </article>
 
           <article className="stat-card">
             <span>Attendance Rate</span>
-            <h2>92%</h2>
+            <h2>-</h2>
             <small>Today's overall attendance</small>
           </article>
 
@@ -388,8 +424,13 @@ function handleLogout() {
           </div>
 
           <div className="quick-actions">
-            <a href="#students" className="quick-action">+ Add Student</a>
-            <a href="#teachers" className="quick-action">+ Add Teacher</a>
+            <a href="/admin/users?role=Student" className="quick-action">
+  + Add Student
+</a>
+
+<a href="/admin/users?role=Teacher" className="quick-action">
+  + Add Teacher
+</a>
             <a href="#courses" className="quick-action">+ Create Course</a>
             <a href="#reports" className="quick-action">▥ View Reports</a>
           </div>
@@ -408,22 +449,22 @@ function handleLogout() {
 
             <div className="attendance-summary">
               <div className="attendance-rate">
-                <strong>92%</strong>
+                <strong>-</strong>
                 <span>Overall Attendance</span>
               </div>
 
               <div className="attendance-counts">
                 <div className="attendance-item">
                   <span>Present</span>
-                  <strong>1,150</strong>
+                  <strong>-</strong>
                 </div>
                 <div className="attendance-item">
                   <span>Absent</span>
-                  <strong>75</strong>
+                  <strong>-</strong>
                 </div>
                 <div className="attendance-item">
                   <span>On Leave</span>
-                  <strong>25</strong>
+                  <strong>-</strong>
                 </div>
               </div>
             </div>

@@ -1,10 +1,14 @@
-
 const express = require('express');
 const router = express.Router();
 
-const { login } = require('../controllers/authController');
+const {
+    login,
+    getMe
+} = require('../controllers/authController');
 
-// Login API
+const verifyToken = require('../middleware/authMiddleware');
+
 router.post('/login', login);
+router.get('/me', verifyToken, getMe);
 
 module.exports = router;

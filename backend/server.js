@@ -6,6 +6,7 @@ require('dotenv').config();
 
 const app = express();
 const authRoutes = require('./routes/authRoutes');
+const userRoutes = require('./routes/userRoutes');
 // Middleware
 const allowedOrigins = [
     'https://edu-track-self-phi.vercel.app',
@@ -17,6 +18,7 @@ app.use(cors({
 }));
 app.use(express.json());
 app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
 
 // Test route
 app.get('/', (req, res) => {
@@ -33,7 +35,12 @@ app.get('/api/health', (req, res) => {
 
 app.get('/test-db', async (req, res) => {
     try {
-        const [result] = await db.query('SELECT 1 AS connected');
+        const [result] = await db.query(`
+    SELECT
+        DATABASE() AS database_name,
+        @@hostname AS hostname,
+        @@port AS port
+`);
 
         res.json({
             message: 'MySQL connected successfully!',

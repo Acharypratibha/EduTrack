@@ -1,0 +1,203 @@
+.user-management {
+  min-height: 100vh;
+  padding: 40px 24px;
+  background: #f5f6f8;
+  color: #101d35;
+}
+
+.users-container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.back-button {
+  border: none;
+  background: none;
+  color: #243b5a;
+  cursor: pointer;
+  font-size: 15px;
+  margin-bottom: 25px;
+}
+
+.users-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  gap: 20px;
+}
+
+.users-heading p {
+  color: #a17f3f;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.users-heading h1 {
+  font-size: 36px;
+  margin: 8px 0;
+}
+
+.users-heading span {
+  color: #526174;
+}
+
+.primary-button,
+.secondary-button {
+  padding: 12px 20px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary-button {
+  background: #101d35;
+  color: white;
+  border: none;
+}
+
+.primary-button:hover {
+  background: #243b5a;
+}
+
+.secondary-button {
+  background: white;
+  color: #101d35;
+  border: 1px solid #ccd2dc;
+}
+
+.user-form-panel,
+.users-list-panel {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid #e0e4eb;
+  margin-bottom: 25px;
+}
+
+.user-form-panel h2 {
+  margin-bottom: 24px;
+}
+
+.user-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.user-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.user-form-grid input,
+.user-form-grid select,
+.users-filters input,
+.users-filters select {
+  padding: 12px;
+  border: 1px solid #ccd2dc;
+  border-radius: 6px;
+  font-size: 14px;
+  background: white;
+  color: #101d35;
+}
+
+.user-form-grid input:focus,
+.users-filters input:focus {
+  outline: 2px solid #c6a66b;
+}
+
+.user-form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.users-filters {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.users-filters input {
+  flex: 1;
+}
+
+.users-table-wrapper {
+  overflow-x: auto;
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.users-table th,
+.users-table td {
+  padding: 16px 12px;
+  border-bottom: 1px solid #e0e4eb;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.users-table th {
+  color: #526174;
+  font-weight: 600;
+}
+
+.table-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-button,
+.delete-button {
+  padding: 7px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.edit-button {
+  color: #243b5a;
+  border: 1px solid #c6a66b;
+  background: white;
+}
+
+.delete-button {
+  color: #b42318;
+  border: 1px solid #e7b4b0;
+  background: white;
+}
+
+.success-message {
+  color: #176b42;
+  margin-bottom: 20px;
+}
+
+.error-message {
+  color: #b42318;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 700px) {
+  .users-heading,
+  .users-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .user-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .users-heading h1 {
+    font-size: 28px;
+  }
+}
